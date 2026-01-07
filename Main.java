@@ -4,20 +4,36 @@ public class Main {
     public static void main(String[] args) {
 
         Function function = new Function();
-        Personnage personnage1 = function.createPersonnage();
-        Personnage personnage2 = function.createPersonnage();
-
-        if (personnage1 != null && personnage2 != null) {
-            System.out.println("\nFiche du personnage 1:");
-            System.out.println(personnage1.fiche());
-
-            System.out.println("Fiche du personnage 2:");
-            System.out.println(personnage2.fiche());
-
-            System.out.println("Début du combat:");
-            function.combat(personnage1, personnage2);
-        } else {
-            System.out.println("La création des personnages a échoué.");
+        
+        System.out.println("Combien de personnages voulez-vous créer pour le tournoi ? (minimum 4)");
+        int nbPersonnages = function.InputInt();
+        
+        if (nbPersonnages < 4) {
+            System.out.println("Il faut au moins 4 personnages pour un tournoi!");
+            return;
+        }
+        
+        Personnage[] personnages = new Personnage[nbPersonnages];
+        
+        for (int i = 0; i < nbPersonnages; i++) {
+            System.out.println("\n=== Création du personnage " + (i + 1) + " ===");
+            personnages[i] = function.createPersonnage();
+            if (personnages[i] == null) {
+                System.out.println("Échec de création. Arrêt du programme.");
+                return;
+            }
+        }
+        
+        System.out.println("\n\n=== FICHES DES PARTICIPANTS ===");
+        for (int i = 0; i < nbPersonnages; i++) {
+            System.out.println("\nPersonnage " + (i + 1) + ":");
+            System.out.println(personnages[i].fiche());
+        }
+        
+        Personnage vainqueur = function.tournoi(personnages);
+        
+        if (vainqueur != null) {
+            System.out.println("\nLe tournoi est terminé ! " + vainqueur.getNom() + " est le grand champion!");
         }
     }
 }

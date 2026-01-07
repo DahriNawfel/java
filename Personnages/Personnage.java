@@ -6,6 +6,7 @@ abstract public class Personnage {
     protected String metier;
     protected int force;
     protected int vie;
+    protected int vieMax;
     protected Race race;
     
 
@@ -48,11 +49,16 @@ abstract public class Personnage {
     }
     public void setVie(int vie) {
         this.vie = Math.max(50, Math.min(200, vie));
+        this.vieMax = this.vie;
     }
     public Race getRace() {
         return race;
     }
     public void setRace(Race race) {
         this.race = race;
+    }
+    
+    public void restaurerVie() {
+        this.vie = this.vieMax;
     }   
 }

@@ -130,5 +130,68 @@ public class Function {
         }
     }
     
+    public Personnage tournoi(Personnage[] participants) {
+        if (participants == null || participants.length == 0) {
+            System.out.println("Aucun participant au tournoi!");
+            return null;
+        }
+        
+        if (participants.length == 1) {
+            System.out.println("Un seul participant, " + participants[0].getNom() + " remporte le tournoi par défaut!");
+            return participants[0];
+        }
+        
+        System.out.println("\n╔════════════════════════════════════════╗");
+        System.out.println("║      DÉBUT DU TOURNOI      ║");
+        System.out.println("╚════════════════════════════════════════╝");
+        System.out.println("Participants: " + participants.length);
+        for (int i = 0; i < participants.length; i++) {
+            System.out.println((i + 1) + ". " + participants[i].getNom() + " (" + participants[i].getMetier() + ")");
+        }
+        
+        Personnage[] combattants = participants;
+        int tour = 1;
+        
+        while (combattants.length > 1) {
+            System.out.println("\n========== TOUR " + tour + " ==========");
+            int nbDuels = combattants.length / 2;
+            Personnage[] vainqueurs = new Personnage[nbDuels + (combattants.length % 2)];
+            
+            int indexVainqueur = 0;
+            for (int i = 0; i < combattants.length - 1; i += 2) {
+                System.out.println("\n--- Duel " + (i / 2 + 1) + " ---");
+                combat(combattants[i], combattants[i + 1]);
+                
+                if (combattants[i].getVie() > 0) {
+                    vainqueurs[indexVainqueur] = combattants[i];
+                    System.out.println("✅ " + combattants[i].getNom() + " remporte le duel!");
+                    combattants[i].restaurerVie();
+                    System.out.println(combattants[i].getNom() + " restaure sa vie à " + combattants[i].getVie() + " points.");
+                } else {
+                    vainqueurs[indexVainqueur] = combattants[i + 1];
+                    System.out.println("✅ " + combattants[i + 1].getNom() + " remporte le duel!");
+                    combattants[i + 1].restaurerVie();
+                    System.out.println(combattants[i + 1].getNom() + " restaure sa vie à " + combattants[i + 1].getVie() + " points.");
+                }
+                indexVainqueur++;
+            }
+            
+            if (combattants.length % 2 == 1) {
+                vainqueurs[indexVainqueur] = combattants[combattants.length - 1];
+                System.out.println("\n" + combattants[combattants.length - 1].getNom() + " est exempt ce tour.");
+            }
+            
+            combattants = vainqueurs;
+            tour++;
+        }
+        
+        System.out.println("\n\n╔════════════════════════════════════════╗");
+        System.out.println("║  🏆 VAINQUEUR DU TOURNOI 🏆  ║");
+        System.out.println("╚════════════════════════════════════════╝");
+        System.out.println(combattants[0].fiche());
+        
+        return combattants[0];
+    }
+    
     
 }
