@@ -6,6 +6,7 @@ abstract public class Personnage {
     protected String metier;
     protected int force;
     protected int vie;
+    protected Race race;
     
 
     public String fiche() {
@@ -14,6 +15,7 @@ abstract public class Personnage {
                         "╚══════════════════════════════════════════════╝\n" +
                         " - Nom : " + this.nom + "\n" +
                         " - Métier : " + this.metier + "\n" +
+                        " - Race : " + this.race + "\n" +
                         " - Force :  " + this.force + " points\n" +
                         " - Vie : " + this.vie + " points\n";
         return fiche;
@@ -46,5 +48,11 @@ abstract public class Personnage {
     }
     public void setVie(int vie) {
         this.vie = Math.max(50, Math.min(200, vie));
+    }
+    public Race getRace() {
+        return race;
+    }
+    public void setRace(Race race) {
+        this.race = race;
     }   
 }
