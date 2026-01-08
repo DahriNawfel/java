@@ -6,6 +6,11 @@ public class Guerrier extends Personnage {
 
     @Override
     public void attaque(Personnage cible) {
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
         System.out.println(this.getNom() + " attaque " + cible.getNom() + " avec une force de " + this.getForce());
         int degats = this.getForce();
         cible.setVie(cible.getVie() - degats);

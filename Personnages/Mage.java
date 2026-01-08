@@ -6,6 +6,11 @@ public class Mage extends Personnage implements Lanceur {
 
     @Override
     public void attaque(Personnage cible) {
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
         int degats;
         if (this.mana >= this.getForce()) {
             degats = this.getForce() * 2;

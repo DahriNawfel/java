@@ -4,6 +4,11 @@ public class Archer extends Guerrier implements Lanceur {
 
     @Override
     public void attaqueADistance(Personnage cible) {
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
         System.out.println(this.getNom() + " tire une flèche sur " + cible.getNom() + "!");
         int degats = (int) (this.getForce() * 1.5);
         cible.setVie(cible.getVie() - degats);
