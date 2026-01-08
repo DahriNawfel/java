@@ -36,7 +36,7 @@ public class Function {
         guerrier.setNom(nom);
         guerrier.setMetier("Guerrier");
         guerrier.setForce(force);
-        guerrier.setVie(vie);
+        guerrier.initVie(vie);
         guerrier.setArmure(armure);
         return guerrier;
     }
@@ -46,7 +46,7 @@ public class Function {
         mage.setNom(nom);
         mage.setMetier("Mage");
         mage.setForce(force);
-        mage.setVie(vie);
+        mage.initVie(vie);
         mage.setMana(mana);
         return mage;
     }
@@ -56,7 +56,7 @@ public class Function {
         archer.setNom(nom);
         archer.setMetier("Archer");
         archer.setForce(force);
-        archer.setVie(vie);
+        archer.initVie(vie);
         archer.setArmure(armure);
         return archer;
     }

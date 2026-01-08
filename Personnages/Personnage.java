@@ -47,10 +47,17 @@ abstract public class Personnage {
     public void setForce(int force) {
         this.force = Math.max(1, Math.min(20, force));
     }
-    public void setVie(int vie) {
+    public void initVie(int vie) {
         this.vie = Math.max(50, Math.min(200, vie));
         this.vieMax = this.vie;
     }
+
+
+    public void setVie(int vie) {
+        this.vie = vie;
+    }
+
+    
     public Race getRace() {
         return race;
     }
